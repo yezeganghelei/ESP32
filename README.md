@@ -22,7 +22,10 @@
   </tr>
 </table>
 
-We provide an AI knowledge base([08. ESP32-AI-Agent-RAG](#08-esp32-ai-agent-rag)). The database has been pre-trained and includes all tutorial content — no AI hallucination, accurate results guaranteed.
+**Notice**: 
+1. We provide an AI knowledge base([08. ESP32-AI-Agent-RAG](#08-esp32-ai-agent-rag)). The database has been pre-trained and includes all tutorial content — no AI hallucination, accurate results guaranteed.
+
+2. Describe the feature you want in natural language; [10. ESP32-Agent/](#10-esp32-agent) the agent plans the project, generates code, builds it, flashes the board, and reports test/diagnostic results. No manual coding or toolchain commands required. Internally the flow is `plan -> validate -> generate -> build -> flash -> monitor -> diagnose` 
 
 --------------------------------------------
 ## Interface
