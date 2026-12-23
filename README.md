@@ -30,7 +30,7 @@
 --------------------------------------------
 ## ESP32 Agent Coding
 
-▶ [Watch the ESP32 Agent Coding demo (esp32AgentCoding.mp4)](Products/esp32AgentCoding.mp4)
+https://github.com/user-attachments/assets/6f0c3883-0673-43ae-923d-7939587bcc04
 
 https://esp32agent-ai.com/
 
