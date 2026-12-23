@@ -28,7 +28,14 @@
 2. Describe the feature you want in natural language; [10. ESP32-Agent/](#10-esp32-agent) the agent plans the project, generates code, builds it, flashes the board, and reports test/diagnostic results. No manual coding or toolchain commands required. Internally the flow is `plan -> validate -> generate -> build -> flash -> monitor -> diagnose` 
 
 --------------------------------------------
-## Interface
+## ESP32 Agent Coding
+
+▶ [Watch the ESP32 Agent Coding demo (esp32AgentCoding.mp4)](Products/esp32AgentCoding.mp4)
+
+https://esp32agent-ai.com/
+
+--------------------------------------------
+## ESP32 RAG Interface
 **1. Web chat**
 <table>
   <tr>
