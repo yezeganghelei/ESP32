@@ -1,7 +1,9 @@
 # ESP32 Tutorial - Project Overview
 
 > **1. Documentation and Code Tutorials**. A comprehensive collection of embedded development learning resources and example code for the Espressif ESP32, ESP32-S3, ESP32-S3 Camera, ESP-C3, ESP-C6 chip, Arduino Uno R3.Includes standard examples across three platforms (IDF, MicroPython, Arduino), plus advanced projects featuring LVGL GUI, camera, USB, speech recognition, and more.
+>
 > **2. ESP32-Arduino-RAG Knowledge Base**: Also includes an ESP32-AI-Agent (esp-rag) retrieval-augmented generation (RAG) skill for AI-powered semantic search over the ESP32 documentation knowledge base.
+>
 > **3. ESP32-Agent Code Generator**: Anyone can generate code in natural language, including Arduino, ESP-IDF, ESPHome, and MicroPython. ESP-Agent uses its trained code architecture and code knowledge base, together with the hardware configuration (board pinout, schematic, component interfaces), to recognize user intent and quickly generate code. This truly achieves zero-barrier programming — everyone can program and generate usable code with a single click.
 
 <table>
