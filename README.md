@@ -1,8 +1,8 @@
 # ESP32 Tutorial - Project Overview
 
-> A comprehensive collection of embedded development learning resources and example code for the Espressif ESP32, ESP32-S3, ESP32-S3 Camera chip, Arduino Uno R3.
-> Includes standard examples across three platforms (IDF, MicroPython, Arduino), plus advanced projects featuring LVGL GUI, camera, USB, speech recognition, and more.
-> Also includes an ESP32-AI-Agent (esp-rag) retrieval-augmented generation (RAG) skill for AI-powered semantic search over the ESP32 documentation knowledge base, and an ESP32-Agent natural-language firmware agent (plan → generate → build → flash → diagnose).
+> **1. Documentation and Code Tutorials**. A comprehensive collection of embedded development learning resources and example code for the Espressif ESP32, ESP32-S3, ESP32-S3 Camera, ESP-C3, ESP-C6 chip, Arduino Uno R3.Includes standard examples across three platforms (IDF, MicroPython, Arduino), plus advanced projects featuring LVGL GUI, camera, USB, speech recognition, and more.
+> **2. ESP32-Arduino-RAG Knowledge Base**: Also includes an ESP32-AI-Agent (esp-rag) retrieval-augmented generation (RAG) skill for AI-powered semantic search over the ESP32 documentation knowledge base.
+> **3. ESP32-Agent Code Generator**: Anyone can generate code in natural language, including Arduino, ESP-IDF, ESPHome, and MicroPython. ESP-Agent uses its trained code architecture and code knowledge base, together with the hardware configuration (board pinout, schematic, component interfaces), to recognize user intent and quickly generate code. This truly achieves zero-barrier programming — everyone can program and generate usable code with a single click.
 
 <table>
   <tr>
@@ -25,7 +25,7 @@
 **Notice**: 
 1. We provide an AI knowledge base([08. ESP32-AI-Agent-RAG](#08-esp32-ai-agent-rag)). The database has been pre-trained and includes all tutorial content — no AI hallucination, accurate results guaranteed.
 
-2. Describe the feature you want in natural language; [10. ESP32-Agent/](#10-esp32-agent) the agent plans the project, generates code, builds it, flashes the board, and reports test/diagnostic results. No manual coding or toolchain commands required. Internally the flow is `plan -> validate -> generate -> build -> flash -> monitor -> diagnose` 
+2. Describe the feature you want in natural language; [10. ESP32-Agent/](#10-esp32-agent) the agent plans the project(arduino, esp-idf, esp-home, micropython), generates code. Just select the board, components, etc. according to your needs; interface communication and business logic are built automatically. Download, compile, and use.
 
 --------------------------------------------
 ## ESP32 Agent Coding
@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/6f0c3883-0673-43ae-923d-7939587bcc04
 https://esp32agent-ai.com/
 
 --------------------------------------------
-## ESP32 RAG Interface
+## ESP32-Arduino RAG Knowledge Base Bot
 **1. Web chat**
 <table>
   <tr>
@@ -697,94 +697,39 @@ Scratch-based graphical programming with PictoBlox:
 
 ## 10. ESP32-Agent/
 
-Natural-language ESP32 agent MVP: unified chip facts, pin validation, Arduino / ESP-IDF code generation, build/flash/monitor, a knowledge (RAG) adapter, and a searchable skill corpus with executable diagnostics.
 
-> **Repo:** https://github.com/yezeganghelei/esp32-agent.git
+https://esp32agent-ai.com/
 
-Describe the feature you want in natural language; the agent plans the project, generates code, builds it, flashes the board, and reports test/diagnostic results. No manual coding or toolchain commands required. Internally the flow is `plan -> validate -> generate -> build -> flash -> monitor -> diagnose`.
+## Capabilities
 
-### Multiple frameworks
+Describe the feature you want in natural language; the agent plans the project,
+generates code, builds it, flashes the board, and reports test/diagnostic results.
+You do not write code or remember toolchain commands.
+## Capabilities
 
-One shared spec generates projects for all four targets:
+Describe the feature you want in natural language; the agent plans the project,
+generates code, builds it, flashes the board, and reports test/diagnostic results.
+You do not write code or remember toolchain commands.
 
-- **ESP-IDF** — native ESP32 project (`CMakeLists.txt` + `sdkconfig.defaults`)
-- **Arduino** — Arduino CLI / PlatformIO
-- **ESPHome** — YAML
-- **MicroPython** — `main.py` (+ `lib/`)
+### Natural language in, working firmware out
 
-### Built-in hardware knowledge
+| You say | What happens |
+|---|---|
+| "Using an ESP32-S3 board, generate an ESPHome camera project, then build, flash and debug it." | ESPHome project + `esphome config/compile/upload` + boot/log triage |
+| "Using an ESP32-S3 board, light up the LCD." | Display project (pins, driver, init) + build/flash + display checks |
+| "Using an ESP32-S3 board, generate a light-sensor project." | Sensor project (ADC/GPIO/I2C) + build/flash + read-back verification |
+| "Generate a temperature/humidity sensor feature and show the readings on the screen, GPIO4." | Temp/humidity sensor driver + display on GPIO4 + build/flash + read-back verification |
+| "Fetch local weather and show it on a 0.96-inch screen; ESP32-S3, GPIO5/GPIO6." | Wi-Fi HTTP client + 0.96-inch I2C OLED on GPIO5/6 + build/flash + display checks |
+| "Fetch current stock quotes and show them on the screen." | Wi-Fi stock API client + display + build/flash + display checks |
+| "Show a button and some text with LVGL." | LVGL UI project (display, optional touch) + build/flash |
+| "Generate a project that reads a motion sensor and shows it on the screen; ESP32-S3, GPIO6." | Motion/IMU sensor driver + GPIO6 wiring + display + build/flash + read-back |
+| "Generate an ESPHome project to light a WS2812 LED on GPIO6 and connect it to Home Assistant." | ESPHome YAML + WS2812 + native API/OTA + upload + HA integration |
+| "Add a webcam feature so I can view the camera stream on my phone; ESP32-Camera board." | Camera project + SoftAP/HTTP MJPEG server + build/flash + stream check |
 
-Board profiles, chip facts, reserved/strapping pins and interface capabilities (I2C / SPI / UART / PWM / ADC / I2S, etc.) are internalized in the repo, so you only describe the functional requirement. Board profiles live in `src/esp32_agent/facts/boards/`, chip facts in `src/esp32_agent/facts/chips/`.
-
-### Ready-made examples (94 projects)
-
-| Framework | Examples |
-|---|---:|
-| ESP-IDF | 33 |
-| Arduino | 31 |
-| MicroPython | 18 |
-| ESPHome | 12 |
-| **Total** | **94** |
-
-### Built-in diagnostics (self-debugging, no external debugger)
-
-- **737** indexed skills: 73 board/pin checks, 96 build/flash/boot/debug playbooks, 76 test/release workflows, 435 advisory topics, 57 reference docs.
-- **46** curated troubleshooting hints, each with concrete actions and commands.
-- `doctor`, `troubleshoot`, `explain`, plus automatic hints printed when `build` / `flash` / `monitor` fail.
-
-### Install (editable)
-
-```bash
-python -m pip install -e ".[dev]"
-```
-
-Without installing:
-
-```powershell
-$env:PYTHONPATH="$PWD\src"
-python -m esp32_agent.cli --version
-```
-
-### Common commands
-
-```bash
-esp32-agent chips
-esp32-agent chip esp32s3 --json
-esp32-agent plan "ESP32-S3 I2C SSD1306 with WiFi"
-esp32-agent validate spec.json --json
-esp32-agent generate spec.json -o out --force
-esp32-agent build out                                  # host pio / idf.py
-esp32-agent build out --framework espidf --docker      # explicit Docker fallback
-esp32-agent device detect                              # list serial ports
-esp32-agent flash out --port COM4 --yes
-esp32-agent monitor --port COM4 --baud 115200
-esp32-agent knowledge search "GPIO interrupt" --kind docs --top 5
-esp32-agent doctor
-esp32-agent troubleshoot --text "Failed to connect: No serial data received" --stage flash
-esp32-agent skills search "flash failure"
-esp32-agent explain FLASH_NO_PRESENT_PORT
-```
-
-### Spec format
-
-```json
-{
-  "target": "esp32s3",
-  "board": "esp32s3-devkitc-1",
-  "framework": "arduino",
-  "wifi": true,
-  "pins": [
-    {"gpio": 8, "function": "I2C_SDA", "protocol_bus": "i2c", "device": "SSD1306", "direction": "inout", "pull": "external_up"},
-    {"gpio": 9, "function": "I2C_SCL", "protocol_bus": "i2c", "device": "SSD1306", "direction": "output", "pull": "external_up"}
-  ]
-}
-```
-
-See [`10. ESP32-Agent/README.md`](./10.%20ESP32-Agent/README.md) for full capabilities, build/flash details, and documentation.
 
 ---
 
-> This repository is a full-stack ESP32, ESP32-S3，ESP32-S3 Camera Arduino UNO R3 development resource collection, covering everything from basic peripheral drivers to advanced applications (LVGL GUI, camera, speech recognition, USB, networking, face recognition) with complete example code and supporting hardware documentation. It also provides an ESP32-AI-Agent (esp-rag) RAG skill for AI-powered semantic search and question answering over the documentation knowledge base, plus an ESP32-Agent that turns natural-language requests into built, flashed, and diagnosed firmware.
+> This repository is a full-stack ESP32, ESP32-S3, ESP32-S3 Camera Arduino UNO R3 development resource collection, covering everything from basic peripheral drivers to advanced applications (LVGL GUI, camera, speech recognition, USB, networking, face recognition) with complete example code and supporting hardware documentation. It also provides an ESP32-AI-Agent (esp-rag) RAG skill for AI-powered semantic search and question answering over the documentation knowledge base, plus an ESP32-Agent that turns natural-language requests into built, flashed, and diagnosed firmware.
 
 ---
 
