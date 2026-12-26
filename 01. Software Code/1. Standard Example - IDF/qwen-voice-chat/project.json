@@ -1,0 +1,24 @@
+{
+  "target": "esp32s3",
+  "board": "waveshare-esp32-s3",
+  "framework": "espidf",
+  "name": "qwen_voice_chat",
+  "wifi": true,
+  "devices": [
+    {
+      "kind": "st7789",
+      "pins": {
+        "mosi": 7,
+        "sclk": 6,
+        "cs": 5,
+        "dc": 4,
+        "rst": 38,
+        "bl": 40
+      },
+      "params": {
+        "width": 240,
+        "height": 284
+      }
+    }
+  ]
+}

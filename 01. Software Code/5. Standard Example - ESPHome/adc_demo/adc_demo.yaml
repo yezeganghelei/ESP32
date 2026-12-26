@@ -1,0 +1,22 @@
+esphome:
+  name: adc_demo
+  friendly_name: adc_demo
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+logger:
+  level: DEBUG
+  hardware_uart: UART0
+sensor:
+- platform: adc
+  pin: GPIO1
+  id: adc_value
+  name: ADC GPIO1
+  update_interval: 2s
+  attenuation: 12db
+
+interval:
+  - interval: 2s
+    then:
+      - lambda: ESP_LOGD("adc_demo", "ADC GPIO1 = %.3f V", id(adc_value).state);

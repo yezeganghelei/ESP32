@@ -26,3 +26,7 @@ dist/
 # Logs
 *.log
 logs/
+
+# Local secrets (keep *.example/*.example.* templates committed)
+secrets.h
+secrets.yaml
